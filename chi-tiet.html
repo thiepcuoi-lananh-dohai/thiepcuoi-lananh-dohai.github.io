@@ -60,7 +60,25 @@
           <p class="countdown-finished" hidden=""></p>
         </aside>
       </div>
-    </section>
+    </section><section class="families" id="hai-gia-dinh" aria-labelledby="family-title">
+              <div class="wrap">
+                <h2 id="family-title">Thông tin hai gia đình</h2>
+                <div class="family-grid">
+                  <section class="family-side" aria-labelledby="groom-family-title" hidden="">
+                    <h3 id="groom-family-title" class="eyebrow">Nhà trai</h3>
+                    <p class="family-parent" hidden="">Ông <span data-family-field="groomFather"></span></p>
+                    <p class="family-parent" hidden="">Bà <span data-family-field="groomMother"></span></p>
+                    <p class="family-hometown" hidden=""><span data-family-field="groomHometown"></span></p>
+                  </section>
+                  <section class="family-side" aria-labelledby="bride-family-title">
+                    <h3 id="bride-family-title" class="eyebrow">Nhà gái</h3>
+                    <p class="family-parent">Ông <span data-family-field="brideFather">Nguyễn Quốc Thu</span></p>
+                    <p class="family-parent">Bà <span data-family-field="brideMother">Đoàn Thị Nguyệt</span></p>
+                    <p class="family-hometown"><span data-family-field="brideHometown">Số 35 - Đường Nguyễn Hoàng - Tiểu Khu 4 - Hà Trung</span></p>
+                  </section>
+                </div>
+              </div>
+            </section>
 
     <section id="cau-chuyen" class="story wrap" aria-labelledby="story-title">
       <figure class="story-photo" data-reveal="">
@@ -181,28 +199,28 @@
           <span class="gift-close-label">Đóng hộp quà</span>
         </summary>
         <div class="gift-cards">
-          <article class="gift-recipient" data-gift-recipient="bride" hidden>
+          <article class="gift-recipient" data-gift-recipient="bride" hidden="">
             <h3>Cô dâu</h3>
             <figure class="gift-qr">
               <img alt="Mã QR nhận quà" loading="lazy" decoding="async">
               <figcaption><a class="gift-download" download="qr-co-dau.png">Lưu ảnh QR</a></figcaption>
             </figure>
-            <dl class="gift-account" hidden>
-              <div hidden><dt>Ngân hàng</dt><dd data-gift-field="bank"></dd></div>
-              <div hidden><dt>Chủ tài khoản</dt><dd data-gift-field="owner"></dd></div>
-              <div hidden><dt>Số tài khoản</dt><dd data-gift-field="account"></dd></div>
+            <dl class="gift-account" hidden="">
+              <div hidden=""><dt>Ngân hàng</dt><dd data-gift-field="bank"></dd></div>
+              <div hidden=""><dt>Chủ tài khoản</dt><dd data-gift-field="owner"></dd></div>
+              <div hidden=""><dt>Số tài khoản</dt><dd data-gift-field="account"></dd></div>
             </dl>
           </article>
-          <article class="gift-recipient" data-gift-recipient="groom" hidden>
+          <article class="gift-recipient" data-gift-recipient="groom" hidden="">
             <h3>Chú rể</h3>
             <figure class="gift-qr">
               <img alt="Mã QR nhận quà" loading="lazy" decoding="async">
               <figcaption><a class="gift-download" download="qr-chu-re.png">Lưu ảnh QR</a></figcaption>
             </figure>
-            <dl class="gift-account" hidden>
-              <div hidden><dt>Ngân hàng</dt><dd data-gift-field="bank"></dd></div>
-              <div hidden><dt>Chủ tài khoản</dt><dd data-gift-field="owner"></dd></div>
-              <div hidden><dt>Số tài khoản</dt><dd data-gift-field="account"></dd></div>
+            <dl class="gift-account" hidden="">
+              <div hidden=""><dt>Ngân hàng</dt><dd data-gift-field="bank"></dd></div>
+              <div hidden=""><dt>Chủ tài khoản</dt><dd data-gift-field="owner"></dd></div>
+              <div hidden=""><dt>Số tài khoản</dt><dd data-gift-field="account"></dd></div>
             </dl>
           </article>
         </div>
@@ -221,6 +239,7 @@
       <button type="button" class="lightbox-control lightbox-next" aria-label="Ảnh tiếp theo">→</button>
     </div>
   </dialog>
+
 
 
 

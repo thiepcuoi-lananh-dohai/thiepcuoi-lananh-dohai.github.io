@@ -195,13 +195,6 @@ function drawEditor(snapshot) {
   state = snapshot;
   cover = parser.parseFromString(snapshot.cover, "text/html");
   details = parser.parseFromString(snapshot.details, "text/html");
-  if (!details.querySelector(".sample-note")) {
-    const note = details.createElement("p");
-    note.className = "sample-note";
-    note.textContent = "Thiệp mẫu · Ảnh và thông tin minh họa";
-    note.hidden = true;
-    details.querySelector(".footer").append(note);
-  }
   const names = cover.querySelectorAll("#ten-cap-doi span:not(.amp)");
   fields.bride.value = names[0].textContent;
   fields.groom.value = names[1].textContent;
@@ -215,7 +208,6 @@ function drawEditor(snapshot) {
   fields.thanks.value = details.querySelector(".footer .signature + p").textContent;
   fields.story.value = textParts(details.querySelector("#story-title"));
   fields.album.value = textParts(details.querySelector("#album-title"));
-  fields.sample.checked = !details.querySelector(".sample-note").hidden;
 
   const milestones = document.querySelector("#milestones");
   milestones.replaceChildren();
@@ -329,7 +321,7 @@ function buildInvitation(cover, details) {
       .replace(oldDateLabel, dateText).replace(oldTime.replace(":", " giờ "), timeLabel).replace(oldTime, value("time"))
     : invitation;
   details.querySelector(".footer .signature + p").textContent = value("thanks");
-  details.querySelector(".sample-note").hidden = !fields.sample.checked;
+  details.querySelector(".sample-note")?.remove();
   updateGift(details, value);
   const setHeading = (selector, heading) => {
     const el = details.querySelector(selector);

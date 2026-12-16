@@ -149,10 +149,11 @@ function drawGiftForm() {
   const gift = details.querySelector("#qua-cuoi");
   migrateGiftCards(gift);
   const cards = gift?.querySelector(".gift-cards");
-  if (cards && !gift.querySelector(".gift-box")) {
-    const box = details.importNode(giftBoxTemplate.content.firstElementChild, true);
-    cards.replaceWith(box);
-    box.append(cards);
+  const box = gift?.querySelector(".gift-box");
+  if (cards && !box?.querySelector(".gift-empty")) {
+    const newBox = details.importNode(giftBoxTemplate.content.firstElementChild, true);
+    (box || cards).replaceWith(newBox);
+    newBox.append(cards);
   }
   fields.giftMessage.value = gift?.querySelector(".gift-message")?.textContent || defaultGiftMessage;
   for (const editor of giftEditors) {
@@ -164,13 +165,12 @@ function drawGiftForm() {
     editor.status.textContent = "";
     showGiftPreview(editor, recipient?.querySelector(".gift-qr img")?.getAttribute("src") || "");
   }
-  fields.giftVisible.checked = !!gift && !gift.hidden && giftEditors.some((editor) => editor.image);
+  fields.giftVisible.checked = !!gift && !gift.hidden;
 }
 
 function updateGift(details, value) {
   const gift = details.querySelector("#qua-cuoi");
   const visible = fields.giftVisible.checked;
-  if (visible && !giftEditors.some((editor) => editor.image)) throw Error("Hãy tải ít nhất một ảnh QR trước khi bật mục Quà cưới.");
   if (visible && !gift?.querySelector(".gift-cards")) throw Error("Bản thiệp chưa có khung Quà cưới.");
   if (!gift) return;
   gift.hidden = !visible;
@@ -541,7 +541,6 @@ for (const editor of giftEditors) {
   editor.clear.addEventListener("click", () => {
     showGiftPreview(editor, "");
     editor.file.value = "";
-    if (!giftEditors.some((item) => item.image)) fields.giftVisible.checked = false;
     editor.status.textContent = "Mã QR sẽ được gỡ khi bro lưu.";
     editor.file.focus();
     dirty = true;

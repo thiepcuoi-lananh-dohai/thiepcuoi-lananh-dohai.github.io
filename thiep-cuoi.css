@@ -577,7 +577,11 @@ h2 { font: 400 clamp(2.65rem, 4.4vw, 4.15rem)/1.03 var(--serif); letter-spacing:
 .gift-box[open] .gift-lid { transform: translateY(-22px) rotate(-10deg); }
 .gift-close-label, .gift-box[open] .gift-open-label { display: none; }
 .gift-box[open] .gift-close-label { display: inline; }
-.gift-box:not([open]) > .gift-cards { display: none; }
+.gift-empty { margin: 12px 0 0; color: var(--cocoa); font-size: .88rem; }
+.gift-box:not([open]) > :is(.gift-cards, .gift-empty),
+.gift-cards:not(:has(.gift-recipient:not([hidden]))),
+.gift:has(.gift-recipient:not([hidden])) .gift-empty,
+.gift:not(:has(.gift-recipient:not([hidden]))) .gift-message { display: none; }
 .gift-cards { display: grid; gap: 24px; margin-top: 12px; }
 .gift-box[open] .gift-cards { animation: gift-appear .45s .12s var(--ease) both; }
 @keyframes gift-appear { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }

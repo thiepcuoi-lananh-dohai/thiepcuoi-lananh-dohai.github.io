@@ -294,7 +294,52 @@ function startDetailMusic() {
   }
 }
 
+function initGiftDialog() {
+  const gift = document.querySelector("#qua-cuoi");
+  const box = gift?.querySelector(".gift-box");
+  const trigger = box?.querySelector(".gift-toggle");
+  const cards = box?.querySelector(".gift-cards");
+  const empty = box?.querySelector(".gift-empty");
+  const popup = document.createElement("dialog");
+  if (!trigger || !cards || !empty || typeof popup.showModal !== "function") return;
+
+  popup.className = "gift-dialog";
+  popup.id = "gift-dialog";
+  popup.setAttribute("aria-labelledby", "gift-dialog-title");
+  popup.innerHTML = `
+    <div class="gift-dialog-header">
+      <h2 id="gift-dialog-title">Quà mừng cưới</h2>
+      <button class="gift-dialog-close" type="button" aria-label="Đóng hộp quà" autofocus>×</button>
+    </div>
+    <div class="gift-dialog-content"></div>`;
+  popup.querySelector(".gift-dialog-content").append(cards, empty);
+  gift.append(popup);
+  box.open = false;
+  trigger.setAttribute("aria-haspopup", "dialog");
+  trigger.setAttribute("aria-controls", popup.id);
+
+  trigger.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (box.open) return;
+    box.open = true;
+    const show = () => { popup.showModal(); };
+    if (motionPreference.matches) show();
+    else window.setTimeout(show, 200);
+  });
+  popup.querySelector(".gift-dialog-close").addEventListener("click", () => popup.close());
+  popup.addEventListener("click", (event) => {
+    if (event.target !== popup) return;
+    const { left, right, top, bottom } = popup.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) popup.close();
+  });
+  popup.addEventListener("close", () => {
+    box.open = false;
+    trigger.focus({ preventScroll: true });
+  });
+}
+
 function initDetails() {
+  initGiftDialog();
   const countdown = document.querySelector(".countdown");
   const weddingStart = Date.parse(document.querySelector("#wedding-start").dateTime);
   if (Number.isFinite(weddingStart)) {

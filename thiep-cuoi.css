@@ -628,10 +628,54 @@ h2 { font: 400 clamp(2.65rem, 4.4vw, 4.15rem)/1.03 var(--serif); letter-spacing:
 .gift-account div { display: grid; grid-template-columns: minmax(0, 5.3rem) minmax(0, 1fr); gap: 6px; align-items: baseline; text-align: left; }
 .gift-account dt { color: var(--cocoa); font-size: .71rem; }
 .gift-account dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.gift-dialog {
+  width: min(calc(100% - 24px), 460px);
+  max-width: none;
+  max-height: min(86dvh, 720px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+}
+.gift-dialog:has(.gift-recipient:not([hidden]) + .gift-recipient:not([hidden])) { width: min(calc(100% - 24px), 690px); }
+.gift-dialog[open] { animation: gift-appear .28s var(--ease) both; }
+.gift-dialog::backdrop { background: #39261db0; }
+.gift-dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #eddfd1;
+  background: var(--paper);
+}
+.gift-dialog-header h2 { grid-column: 2; font-size: clamp(1.65rem, 6vw, 2.5rem); }
+.gift-dialog-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font: 400 1.5rem/1 var(--sans);
+}
+.gift-dialog-close:hover { background: #f3e8db; }
+.gift-dialog-content { padding: clamp(12px, 3vw, 24px); }
+.gift-dialog .gift-cards, .gift-dialog .gift-empty { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .gift-dialog[open] { animation: none; }
+}
 .lightbox { width: min(94vw, 1040px); max-width: none; max-height: 94dvh; padding: 0; border: 0; background: #39261d; color: #fff; overflow: auto; overscroll-behavior: contain; }
 .lightbox[open] { animation: arrive .28s var(--ease) both; }
 .lightbox::backdrop { background: #291b13ed; }
-body:has(.lightbox[open]) { overflow: hidden; }
+body:has(.lightbox[open], .gift-dialog[open]) { overflow: hidden; }
 .lightbox-inner { padding: 55px 62px 15px; }
 .lightbox figure { touch-action: pan-y; }
 .lightbox img { max-height: 70dvh; object-fit: contain; }

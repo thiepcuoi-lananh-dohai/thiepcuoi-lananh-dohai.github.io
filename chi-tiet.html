@@ -172,17 +172,41 @@
     <p class="signature">Lan Anh &amp; Đỗ Hải</p>
     <p>Cảm ơn bạn đã dành một buổi tối để chung vui với chúng mình.</p>
     <section class="gift" id="qua-cuoi" aria-labelledby="gift-title" hidden="">
-      <h2 id="gift-title">Quà cưới</h2>
+      <h2 id="gift-title">Hộp quà mừng</h2>
       <p class="gift-message">Nếu bạn muốn gửi quà mừng, có thể quét mã QR bên dưới.</p>
-      <figure class="gift-qr">
-        <img alt="Mã QR nhận quà cưới" loading="lazy" decoding="async">
-        <figcaption><a class="gift-download" download="qr-mung-cuoi.png">Lưu ảnh QR</a></figcaption>
-      </figure>
-      <dl class="gift-account" hidden="">
-        <div hidden=""><dt>Ngân hàng</dt><dd data-gift-field="bank"></dd></div>
-        <div hidden=""><dt>Chủ tài khoản</dt><dd data-gift-field="owner"></dd></div>
-        <div hidden=""><dt>Số tài khoản</dt><dd data-gift-field="account"></dd></div>
-      </dl>
+      <details class="gift-box">
+        <summary class="gift-toggle">
+          <span class="gift-art" aria-hidden="true"><span class="gift-base"></span><span class="gift-lid"></span></span>
+          <span class="gift-open-label">Mở hộp quà</span>
+          <span class="gift-close-label">Đóng hộp quà</span>
+        </summary>
+        <div class="gift-cards">
+          <article class="gift-recipient" data-gift-recipient="bride" hidden>
+            <h3>Cô dâu</h3>
+            <figure class="gift-qr">
+              <img alt="Mã QR nhận quà" loading="lazy" decoding="async">
+              <figcaption><a class="gift-download" download="qr-co-dau.png">Lưu ảnh QR</a></figcaption>
+            </figure>
+            <dl class="gift-account" hidden>
+              <div hidden><dt>Ngân hàng</dt><dd data-gift-field="bank"></dd></div>
+              <div hidden><dt>Chủ tài khoản</dt><dd data-gift-field="owner"></dd></div>
+              <div hidden><dt>Số tài khoản</dt><dd data-gift-field="account"></dd></div>
+            </dl>
+          </article>
+          <article class="gift-recipient" data-gift-recipient="groom" hidden>
+            <h3>Chú rể</h3>
+            <figure class="gift-qr">
+              <img alt="Mã QR nhận quà" loading="lazy" decoding="async">
+              <figcaption><a class="gift-download" download="qr-chu-re.png">Lưu ảnh QR</a></figcaption>
+            </figure>
+            <dl class="gift-account" hidden>
+              <div hidden><dt>Ngân hàng</dt><dd data-gift-field="bank"></dd></div>
+              <div hidden><dt>Chủ tài khoản</dt><dd data-gift-field="owner"></dd></div>
+              <div hidden><dt>Số tài khoản</dt><dd data-gift-field="account"></dd></div>
+            </dl>
+          </article>
+        </div>
+      </details>
     </section>
   </footer>
 

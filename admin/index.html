@@ -37,6 +37,7 @@
     <h1>Chỉnh sửa thiệp</h1>
     <nav class="tabs" aria-label="Mục chỉnh sửa">
       <a href="#noi-dung">Thông tin cưới</a>
+      <a href="#cai-dat-gia-dinh">Nhà trai · Nhà gái</a>
       <a href="#cau-chuyen">Câu chuyện</a>
       <a href="#hinh-anh">Hình ảnh</a>
       <a href="#cai-dat-qua-cuoi">Quà cưới</a>
@@ -59,6 +60,44 @@
           <h3>Lịch trình buổi tiệc</h3>
           <div id="schedule"></div>
         </section>
+        <section class="panel" id="cai-dat-gia-dinh">
+          <h2>Thông tin hai gia đình</h2>
+          <div class="grid two">
+            <section class="family-editor grid">
+              <h3>Nhà trai</h3>
+              <label>Họ tên cha<input name="groomFather" maxlength="100" data-family-input></label>
+              <label>Họ tên mẹ<input name="groomMother" maxlength="100" data-family-input></label>
+              <label>Địa chỉ hoặc quê quán<input name="groomHometown" maxlength="200" data-family-input></label>
+            </section>
+            <section class="family-editor grid">
+              <h3>Nhà gái</h3>
+              <label>Họ tên cha<input name="brideFather" maxlength="100" data-family-input></label>
+              <label>Họ tên mẹ<input name="brideMother" maxlength="100" data-family-input></label>
+              <label>Địa chỉ hoặc quê quán<input name="brideHometown" maxlength="200" data-family-input></label>
+            </section>
+          </div>
+          <template id="family-section-template">
+            <section class="families" id="hai-gia-dinh" aria-labelledby="family-title" hidden>
+              <div class="wrap">
+                <h2 id="family-title">Thông tin hai gia đình</h2>
+                <div class="family-grid">
+                  <section class="family-side" aria-labelledby="groom-family-title" hidden>
+                    <h3 id="groom-family-title" class="eyebrow">Nhà trai</h3>
+                    <p class="family-parent" hidden>Ông <span data-family-field="groomFather"></span></p>
+                    <p class="family-parent" hidden>Bà <span data-family-field="groomMother"></span></p>
+                    <p class="family-hometown" hidden><span data-family-field="groomHometown"></span></p>
+                  </section>
+                  <section class="family-side" aria-labelledby="bride-family-title" hidden>
+                    <h3 id="bride-family-title" class="eyebrow">Nhà gái</h3>
+                    <p class="family-parent" hidden>Ông <span data-family-field="brideFather"></span></p>
+                    <p class="family-parent" hidden>Bà <span data-family-field="brideMother"></span></p>
+                    <p class="family-hometown" hidden><span data-family-field="brideHometown"></span></p>
+                  </section>
+                </div>
+              </div>
+            </section>
+          </template>
+        </section>
         <section class="panel" id="cau-chuyen">
           <h2>Câu chuyện</h2>
           <label>Tiêu đề câu chuyện<textarea name="story" required maxlength="150" rows="2"></textarea></label>
@@ -73,20 +112,33 @@
         <section class="panel" id="cai-dat-qua-cuoi">
           <h2>Quà cưới</h2>
           <p>Tải ảnh QR nhận tiền mừng từ ứng dụng ngân hàng. Bro có thể điền thêm thông tin chuyển khoản để khách kiểm tra người nhận.</p>
-          <div class="grid two">
-            <label class="wide">Ảnh QR nhận quà<input type="file" name="giftQr" accept="image/png,image/jpeg,image/webp,.png,.jpeg,.jpg,.webp"></label>
-            <div class="wide qr-preview" id="gift-preview" hidden>
-              <img alt="Xem trước mã QR nhận quà">
-              <button class="button secondary" type="button" id="clear-gift-qr">Gỡ ảnh QR</button>
-            </div>
-            <p class="wide qr-feedback" id="gift-status" role="status"></p>
-            <label>Ngân hàng<input name="giftBank" maxlength="100"></label>
-            <label>Chủ tài khoản<input name="giftOwner" maxlength="120"></label>
-            <label class="wide">Số tài khoản<input name="giftAccount" maxlength="40" inputmode="numeric" autocomplete="off"></label>
-            <label class="wide">Lời nhắn trên thiệp<textarea name="giftMessage" maxlength="450" rows="2"></textarea></label>
-          </div>
+          <div class="grid two" id="gift-editors"></div>
+          <template id="gift-editor-template">
+            <section class="gift-editor grid">
+              <h3></h3>
+              <label>Ảnh QR nhận quà<input type="file" accept="image/png,image/jpeg,image/webp,.png,.jpeg,.jpg,.webp"></label>
+              <div class="qr-preview" hidden>
+                <img alt="Xem trước mã QR nhận quà">
+                <button class="button secondary" type="button">Gỡ ảnh QR</button>
+              </div>
+              <p class="qr-feedback" role="status"></p>
+              <label>Ngân hàng<input data-gift-input="bank" maxlength="100"></label>
+              <label>Chủ tài khoản<input data-gift-input="owner" maxlength="120"></label>
+              <label>Số tài khoản<input data-gift-input="account" maxlength="40" inputmode="numeric" autocomplete="off"></label>
+            </section>
+          </template>
+          <template id="gift-box-template">
+            <details class="gift-box">
+              <summary class="gift-toggle">
+                <span class="gift-art" aria-hidden="true"><span class="gift-base"></span><span class="gift-lid"></span></span>
+                <span class="gift-open-label">Mở hộp quà</span>
+                <span class="gift-close-label">Đóng hộp quà</span>
+              </summary>
+            </details>
+          </template>
+          <label>Lời nhắn trên thiệp<textarea name="giftMessage" maxlength="450" rows="2"></textarea></label>
           <label class="check"><input type="checkbox" name="giftVisible"> Hiện mục Quà cưới trên thiệp</label>
-          <p class="qr-feedback">Tắt mục rồi lưu sẽ gỡ mã QR và thông tin chuyển khoản khỏi bản thiệp.</p>
+          <p class="qr-feedback">Thiệp chỉ hiển thị người đã có ảnh QR. Tắt mục rồi lưu sẽ gỡ cả hai mã QR và thông tin chuyển khoản.</p>
         </section>
         <footer class="save-bar">
           <div class="wrap">

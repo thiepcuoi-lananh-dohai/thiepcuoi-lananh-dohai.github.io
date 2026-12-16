@@ -21,11 +21,30 @@ let details;
 let dirty = false;
 let saving = false;
 let pendingImages = 0;
-let giftQr = "";
-const giftPreview = document.querySelector("#gift-preview");
-const giftStatus = document.querySelector("#gift-status");
-const giftFields = { bank: "giftBank", owner: "giftOwner", account: "giftAccount" };
+const giftRoles = {
+  bride: { label: "Cô dâu", filename: "qr-co-dau.png" },
+  groom: { label: "Chú rể", filename: "qr-chu-re.png" }
+};
 const defaultGiftMessage = "Nếu bạn muốn gửi quà mừng, có thể quét mã QR bên dưới.";
+const familyInputs = [...form.querySelectorAll("[data-family-input]")];
+const familyTemplate = document.querySelector("#family-section-template");
+const giftEditorTemplate = document.querySelector("#gift-editor-template");
+const giftBoxTemplate = document.querySelector("#gift-box-template");
+const giftEditors = Object.entries(giftRoles).map(([role, { label }]) => {
+  const card = giftEditorTemplate.content.firstElementChild.cloneNode(true);
+  card.dataset.giftEditor = role;
+  card.querySelector("h3").textContent = label;
+  document.querySelector("#gift-editors").append(card);
+  return {
+    role,
+    image: "",
+    file: card.querySelector('input[type="file"]'),
+    preview: card.querySelector(".qr-preview"),
+    clear: card.querySelector(".qr-preview button"),
+    status: card.querySelector(".qr-feedback"),
+    inputs: Object.fromEntries([...card.querySelectorAll("[data-gift-input]")].map((input) => [input.dataset.giftInput, input]))
+  };
+});
 
 function message(text, error = false) {
   status.textContent = text;
@@ -83,49 +102,100 @@ async function preparePhoto(file, format = "image/jpeg", sizes = [2400], maxLeng
   }
 }
 
-function showGiftPreview(image) {
-  giftQr = image;
-  giftPreview.hidden = !image;
-  const preview = giftPreview.querySelector("img");
+function showGiftPreview(editor, image) {
+  editor.image = image;
+  editor.preview.hidden = !image;
+  const preview = editor.preview.querySelector("img");
   if (image) preview.src = image;
   else preview.removeAttribute("src");
 }
 
+function migrateGiftCards(gift) {
+  if (!gift || gift.querySelector(".gift-cards")) return;
+  const figure = gift.querySelector(".gift-qr");
+  const account = gift.querySelector(".gift-account");
+  if (!figure || !account) return;
+
+  const page = gift.ownerDocument;
+  const cards = page.createElement("div");
+  cards.className = "gift-cards";
+  for (const [role, { label, filename }] of Object.entries(giftRoles)) {
+    const recipient = page.createElement("article");
+    recipient.className = "gift-recipient";
+    recipient.dataset.giftRecipient = role;
+    const title = page.createElement("h3");
+    title.textContent = label;
+    const photo = figure.cloneNode(true);
+    const image = photo.querySelector("img");
+    const download = photo.querySelector(".gift-download");
+    const info = account.cloneNode(true);
+    image.alt = "Mã QR nhận quà";
+    download.download = filename;
+    if (role === "groom") {
+      image.removeAttribute("src");
+      download.removeAttribute("href");
+      info.querySelectorAll("[data-gift-field]").forEach((item) => { item.textContent = ""; });
+      info.hidden = true;
+    }
+    recipient.hidden = !image.getAttribute("src");
+    recipient.append(title, photo, info);
+    cards.append(recipient);
+  }
+  figure.replaceWith(cards);
+  account.remove();
+}
+
 function drawGiftForm() {
   const gift = details.querySelector("#qua-cuoi");
-  const image = gift?.querySelector(".gift-qr img").getAttribute("src") || "";
-  fields.giftVisible.checked = !!gift && !gift.hidden && !!image;
-  fields.giftMessage.value = gift?.querySelector(".gift-message").textContent || defaultGiftMessage;
-  for (const [key, name] of Object.entries(giftFields)) {
-    fields[name].value = gift?.querySelector(`[data-gift-field="${key}"]`).textContent || "";
+  migrateGiftCards(gift);
+  const cards = gift?.querySelector(".gift-cards");
+  if (cards && !gift.querySelector(".gift-box")) {
+    const box = details.importNode(giftBoxTemplate.content.firstElementChild, true);
+    cards.replaceWith(box);
+    box.append(cards);
   }
-  fields.giftQr.value = "";
-  giftStatus.textContent = "";
-  showGiftPreview(image);
+  fields.giftMessage.value = gift?.querySelector(".gift-message")?.textContent || defaultGiftMessage;
+  for (const editor of giftEditors) {
+    const recipient = gift?.querySelector(`[data-gift-recipient="${editor.role}"]`);
+    for (const [key, input] of Object.entries(editor.inputs)) {
+      input.value = recipient?.querySelector(`[data-gift-field="${key}"]`)?.textContent || "";
+    }
+    editor.file.value = "";
+    editor.status.textContent = "";
+    showGiftPreview(editor, recipient?.querySelector(".gift-qr img")?.getAttribute("src") || "");
+  }
+  fields.giftVisible.checked = !!gift && !gift.hidden && giftEditors.some((editor) => editor.image);
 }
 
 function updateGift(details, value) {
   const gift = details.querySelector("#qua-cuoi");
   const visible = fields.giftVisible.checked;
-  if (visible && (!gift || !giftQr)) throw Error("Hãy tải ảnh QR trước khi bật mục Quà cưới.");
+  if (visible && !giftEditors.some((editor) => editor.image)) throw Error("Hãy tải ít nhất một ảnh QR trước khi bật mục Quà cưới.");
+  if (visible && !gift?.querySelector(".gift-cards")) throw Error("Bản thiệp chưa có khung Quà cưới.");
   if (!gift) return;
   gift.hidden = !visible;
   gift.querySelector(".gift-message").textContent = (visible && value("giftMessage")) || defaultGiftMessage;
-  const photo = gift.querySelector(".gift-qr img");
-  const download = gift.querySelector(".gift-download");
-  if (visible) {
-    photo.src = giftQr;
-    download.href = giftQr;
-  } else {
-    photo.removeAttribute("src");
-    download.removeAttribute("href");
+  for (const editor of giftEditors) {
+    const recipient = gift.querySelector(`[data-gift-recipient="${editor.role}"]`);
+    if (!recipient) continue;
+    const image = visible ? editor.image : "";
+    const photo = recipient.querySelector(".gift-qr img");
+    const download = recipient.querySelector(".gift-download");
+    recipient.hidden = !image;
+    if (image) {
+      photo.src = image;
+      download.href = image;
+    } else {
+      photo.removeAttribute("src");
+      download.removeAttribute("href");
+    }
+    for (const [key, input] of Object.entries(editor.inputs)) {
+      const field = recipient.querySelector(`[data-gift-field="${key}"]`);
+      field.textContent = image ? input.value.trim() : "";
+      field.parentElement.hidden = !field.textContent;
+    }
+    recipient.querySelector(".gift-account").hidden = !recipient.querySelector(".gift-account div:not([hidden])");
   }
-  for (const [key, name] of Object.entries(giftFields)) {
-    const field = gift.querySelector(`[data-gift-field="${key}"]`);
-    field.textContent = visible ? value(name) : "";
-    field.parentElement.hidden = !field.textContent;
-  }
-  gift.querySelector(".gift-account").hidden = !gift.querySelector(".gift-account div:not([hidden])");
 }
 
 function buildPhotos() {
@@ -208,6 +278,9 @@ function drawEditor(snapshot) {
   fields.thanks.value = details.querySelector(".footer .signature + p").textContent;
   fields.story.value = textParts(details.querySelector("#story-title"));
   fields.album.value = textParts(details.querySelector("#album-title"));
+  for (const input of familyInputs) {
+    input.value = details.querySelector(`#hai-gia-dinh [data-family-field="${input.name}"]`)?.textContent || "";
+  }
 
   const milestones = document.querySelector("#milestones");
   milestones.replaceChildren();
@@ -245,6 +318,25 @@ function drawEditor(snapshot) {
 }
 
 const weekdays = ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy"];
+
+function updateFamilies(details) {
+  let family = details.querySelector("#hai-gia-dinh");
+  const entries = familyInputs.map((input) => [input.name, input.value.trim()]);
+  if (!family) {
+    if (!entries.some(([, text]) => text)) return;
+    family = details.importNode(familyTemplate.content.firstElementChild, true);
+    details.querySelector("#loi-moi").after(family);
+  }
+  for (const [name, text] of entries) {
+    const field = family.querySelector(`[data-family-field="${name}"]`);
+    field.textContent = text;
+    field.parentElement.hidden = !text;
+  }
+  for (const side of family.querySelectorAll(".family-side")) {
+    side.hidden = !side.querySelector("p:not([hidden])");
+  }
+  family.hidden = !family.querySelector(".family-side:not([hidden])");
+}
 
 function updateCalendar(details, date, dateText, year, month, day) {
   const table = details.querySelector(".wedding-calendar");
@@ -322,6 +414,7 @@ function buildInvitation(cover, details) {
     : invitation;
   details.querySelector(".footer .signature + p").textContent = value("thanks");
   details.querySelector(".sample-note")?.remove();
+  updateFamilies(details);
   updateGift(details, value);
   const setHeading = (selector, heading) => {
     const el = details.querySelector(selector);
@@ -420,39 +513,42 @@ form.addEventListener("input", (event) => {
   refreshButtons();
   message("Bản chỉnh sửa chưa được lưu.");
 });
-fields.giftQr.addEventListener("change", async () => {
-  const file = fields.giftQr.files[0];
-  if (!file) return;
-  pendingImages++;
-  fields.giftQr.disabled = true;
-  refreshButtons();
-  try {
-    // Keep the QR in PNG so its edges stay sharp when scanned.
-    const image = await preparePhoto(file, "image/png", [700, 520, 400, 320], 105000);
-    showGiftPreview(image);
-    fields.giftVisible.checked = true;
-    giftStatus.textContent = "Đã chọn ảnh QR. Bấm " + save.textContent + " để áp dụng.";
-    dirty = true;
-    message("Bản chỉnh sửa chưa được lưu.");
-  } catch {
-    fields.giftQr.value = "";
-    giftStatus.textContent = "Không đọc được ảnh QR. Bro thử ảnh đã cắt gọn ở dạng JPG, PNG hoặc WebP.";
-  } finally {
-    fields.giftQr.disabled = false;
-    pendingImages--;
+for (const editor of giftEditors) {
+  editor.file.addEventListener("change", async () => {
+    const file = editor.file.files[0];
+    if (!file) return;
+    pendingImages++;
+    editor.file.disabled = true;
+    editor.clear.disabled = true;
     refreshButtons();
-  }
-});
-document.querySelector("#clear-gift-qr").addEventListener("click", () => {
-  showGiftPreview("");
-  fields.giftQr.value = "";
-  fields.giftVisible.checked = false;
-  giftStatus.textContent = "Mã QR sẽ được gỡ khi bro lưu.";
-  fields.giftQr.focus();
-  dirty = true;
-  refreshButtons();
-  message("Bản chỉnh sửa chưa được lưu.");
-});
+    try {
+      const image = await preparePhoto(file, "image/png", [700, 520, 400, 320], 105000);
+      showGiftPreview(editor, image);
+      fields.giftVisible.checked = true;
+      editor.status.textContent = "Đã chọn ảnh QR. Bấm " + save.textContent + " để áp dụng.";
+      dirty = true;
+      message("Bản chỉnh sửa chưa được lưu.");
+    } catch {
+      editor.file.value = "";
+      editor.status.textContent = "Không đọc được ảnh QR. Bro thử ảnh đã cắt gọn ở dạng JPG, PNG hoặc WebP.";
+    } finally {
+      editor.file.disabled = false;
+      editor.clear.disabled = false;
+      pendingImages--;
+      refreshButtons();
+    }
+  });
+  editor.clear.addEventListener("click", () => {
+    showGiftPreview(editor, "");
+    editor.file.value = "";
+    if (!giftEditors.some((item) => item.image)) fields.giftVisible.checked = false;
+    editor.status.textContent = "Mã QR sẽ được gỡ khi bro lưu.";
+    editor.file.focus();
+    dirty = true;
+    refreshButtons();
+    message("Bản chỉnh sửa chưa được lưu.");
+  });
+}
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!state || pendingImages || saving) return;

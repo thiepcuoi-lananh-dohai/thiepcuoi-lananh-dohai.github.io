@@ -47,6 +47,9 @@ textarea { resize: vertical; }
 .photo label { padding: 0 9px; }
 .photo input { font-size: .78rem; }
 .photo p { margin: 0; padding: 0 9px; font-size: .8rem; }
+.gift-editor, .family-editor { align-content: start; padding: 15px; border: 1px solid var(--line); border-radius: 8px; }
+.gift-editor h3, .family-editor h3 { margin: 0; }
+#gift-editors { margin-bottom: 14px; }
 .qr-preview { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .qr-preview[hidden], .qr-feedback:empty { display: none; }
 .qr-preview img { width: 148px; max-height: 180px; object-fit: contain; padding: 6px; border: 1px solid var(--line); background: white; }

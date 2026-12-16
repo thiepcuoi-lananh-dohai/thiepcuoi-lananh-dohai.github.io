@@ -519,15 +519,22 @@ h2 { font: 400 clamp(2.65rem, 4.4vw, 4.15rem)/1.03 var(--serif); letter-spacing:
 .signature { font: italic 400 clamp(2rem, 4vw, 3.5rem)/1.2 var(--serif); }
 .footer p + p { margin-top: 12px; font-size: .84rem; color: var(--cocoa); }
 .gift {
-  width: min(100%, 570px);
-  margin: clamp(40px, 7vw, 70px) auto 12px;
-  padding: clamp(24px, 5vw, 44px);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #f6eee3;
+  width: min(100%, 680px);
+  margin: clamp(48px, 8vw, 86px) auto 12px;
+  padding: clamp(18px, 3vw, 28px) 0 10px;
+  background: radial-gradient(ellipse, #edd8c6a6, #f5e8da52 49%, transparent 72%)
+    center top / min(100%, 550px) 340px no-repeat;
+}
+.gift::before {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 1px;
+  margin: 0 auto 17px;
+  background: linear-gradient(90deg, transparent, #bb9476, transparent);
 }
 .gift h2 { font-size: clamp(2.4rem, 5vw, 3.55rem); }
-.gift-message { margin: 12px auto 23px; max-width: 34ch; color: var(--cocoa); font-size: .9rem; }
+.gift-message { margin: 12px auto 8px; max-width: 34ch; color: var(--cocoa); font-size: .9rem; }
 .gift-toggle {
   display: grid;
   justify-items: center;
@@ -543,24 +550,32 @@ h2 { font: 400 clamp(2.65rem, 4.4vw, 4.15rem)/1.03 var(--serif); letter-spacing:
 }
 .gift-toggle::-webkit-details-marker { display: none; }
 .gift-toggle:focus-visible { outline: 2px solid var(--cocoa); outline-offset: 2px; }
+.gift-open-label, .gift-close-label {
+  padding: 5px 15px;
+  border: 1px solid #dbc5af;
+  border-radius: 100px;
+  background: #fffbf4db;
+  line-height: 1.6;
+}
+.gift-toggle:hover :is(.gift-open-label, .gift-close-label) { border-color: #a78062; color: var(--ink); }
 .gift-art { position: relative; display: block; width: 154px; height: 148px; }
 .gift-base, .gift-lid {
   position: absolute;
-  border: 1px solid #a7846b;
-  background: linear-gradient(90deg, transparent 41%, #b08266 41% 59%, transparent 59%),
-    linear-gradient(135deg, #f9ecd5, #d8b89a);
+  border: 1px solid #bd977da8;
+  background: linear-gradient(90deg, transparent 41%, #b7886d 41%, #eccbb5 48%, #e0b499 54%, #b9896e 59%, transparent 59%),
+    linear-gradient(145deg, #fff2dc, #e4c3a5);
 }
 .gift-base {
   inset: auto 12px 4px;
   height: 87px;
-  border-radius: 2px 2px 7px 7px;
-  box-shadow: inset -9px -7px 16px #7c49381a, 0 8px 13px #5f38211c;
+  border-radius: 5px 5px 12px 12px;
+  box-shadow: inset -9px -7px 16px #7c493815, 0 12px 23px #5f38211a;
 }
 .gift-lid {
   inset: auto 4px 82px;
   height: 25px;
-  border-radius: 5px;
-  box-shadow: 0 3px 5px #5f382123;
+  border-radius: 7px;
+  box-shadow: inset 0 1px #fff8, 0 3px 6px #5f382123;
   transition: transform .5s var(--ease);
 }
 .gift-lid::before, .gift-lid::after {
@@ -569,7 +584,8 @@ h2 { font: 400 clamp(2.65rem, 4.4vw, 4.15rem)/1.03 var(--serif); letter-spacing:
   bottom: calc(100% - 3px);
   width: 35px;
   height: 20px;
-  border: 6px solid #b08266;
+  border: 5px solid #be8e73;
+  box-shadow: inset 0 1px 2px #9f6d4c40;
 }
 .gift-lid::before { right: 50%; border-radius: 75% 75% 16% 75%; transform: rotate(18deg); }
 .gift-lid::after { left: 50%; border-radius: 75% 75% 75% 16%; transform: rotate(-18deg); }
@@ -582,28 +598,36 @@ h2 { font: 400 clamp(2.65rem, 4.4vw, 4.15rem)/1.03 var(--serif); letter-spacing:
 .gift-cards:not(:has(.gift-recipient:not([hidden]))),
 .gift:has(.gift-recipient:not([hidden])) .gift-empty,
 .gift:not(:has(.gift-recipient:not([hidden]))) .gift-message { display: none; }
-.gift-cards { display: grid; gap: 24px; margin-top: 12px; }
+.gift-cards { display: grid; gap: 16px; max-width: 640px; margin: 18px auto 0; }
 .gift-box[open] .gift-cards { animation: gift-appear .45s .12s var(--ease) both; }
 @keyframes gift-appear { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
 @media (prefers-reduced-motion: reduce) {
   .gift-lid { transition: none; }
   .gift-box[open] .gift-cards { animation: none; }
 }
-.gift-recipient { padding: 16px; border: 1px solid var(--line); border-radius: 6px; }
+.gift-recipient {
+  width: min(100%, 312px);
+  min-width: 0;
+  margin-inline: auto;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid #e7d7c7;
+  border-radius: 20px;
+  background: #fffcf7;
+  box-shadow: 0 9px 25px #70452b0c;
+}
 .gift-recipient h3 { margin-bottom: 10px; font: 600 1.7rem/1.15 var(--serif); }
 @media (min-width: 650px) {
-  .gift:has(.gift-recipient:not([hidden]) + .gift-recipient:not([hidden])) { width: min(100%, 760px); }
   .gift-cards:has(.gift-recipient:not([hidden]) + .gift-recipient:not([hidden])) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-.gift-qr { width: min(100%, 250px); margin: 0 auto; padding: 13px; border: 1px solid var(--line); background: #fff; }
-.gift-qr img { width: 100%; max-height: 290px; object-fit: contain; }
-.gift-download { display: inline-flex; align-items: center; min-height: 38px; font-size: .8rem; text-decoration: underline; text-underline-offset: .22em; }
-.gift-account { display: grid; gap: 9px; margin: 19px auto 0; max-width: 340px; font-size: .85rem; }
-.gift-account div { padding-top: 8px; border-top: 1px solid var(--line); }
-.gift-account dt { color: var(--cocoa); font-size: .75rem; }
-.gift-account dd { margin: 1px 0 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.gift-qr { width: min(100%, 242px); margin-inline: auto; }
+.gift-qr img { width: 100%; max-height: 290px; padding: 8px; border-radius: 10px; background: #fff; object-fit: contain; }
+.gift-download { display: inline-flex; align-items: center; min-height: 36px; font-size: .78rem; text-decoration: underline; text-underline-offset: .22em; }
+.gift-account { display: grid; gap: 7px; margin: 8px 0 0; padding-top: 12px; border-top: 1px solid #eddfd1; font-size: .82rem; }
+.gift-account div { display: grid; grid-template-columns: minmax(0, 5.3rem) minmax(0, 1fr); gap: 6px; align-items: baseline; text-align: left; }
+.gift-account dt { color: var(--cocoa); font-size: .71rem; }
+.gift-account dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .lightbox { width: min(94vw, 1040px); max-width: none; max-height: 94dvh; padding: 0; border: 0; background: #39261d; color: #fff; overflow: auto; overscroll-behavior: contain; }
 .lightbox[open] { animation: arrive .28s var(--ease) both; }
 .lightbox::backdrop { background: #291b13ed; }

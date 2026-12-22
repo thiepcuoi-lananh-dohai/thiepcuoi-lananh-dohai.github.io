@@ -4,11 +4,11 @@ PRODID:-//Thiep Cuoi//VI
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:lan-anh-hue-hai-20261227@thiep-cuoi.example
-SEQUENCE:19
-DTSTAMP:20261220T063807Z
-DTSTART:20261227T103000Z
+SEQUENCE:20
+DTSTAMP:20261222T135502Z
+DTSTART:20270101T030000Z
 SUMMARY:Tiệc cưới Lan Anh & Đỗ Hải
-LOCATION:Tại nhà chúng mình\, Số 35 - Đường Nguyễn Hoàng - Ti
- ểu Khu 4 - Hà Trung
+LOCATION:Tại nhà chúng mình\, Thôn Mai Vực Xã Biện Thượng Tha
+ nh Hóa
 END:VEVENT
 END:VCALENDAR
